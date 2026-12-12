@@ -24,7 +24,7 @@
 		"svelte-check": "^4.7.6",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
-		"vite": "^8.2.2"
+		"vite": "^8.4.2"
 	},
 	"dependencies": {
 		"@embedpdf/plugin-i18n": "^2.15.0",
