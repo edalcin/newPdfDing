@@ -1,0 +1,18 @@
+# Escopo do grafo graphify (sintaxe .gitignore; soma-se ao .gitignore).
+# Fora do grafo: ferramental de agentes e artefatos temporarios, que poluem
+# as comunidades e nao descrevem o produto.
+
+# Config e skills de agentes
+.claude/
+
+# Templates e scripts do spec-kit
+.specify/
+
+# Briefs/relatorios temporarios de subagentes
+.superpowers/
+
+# Historico do plugin remember
+.remember/
+
+# Saida do proprio graphify
+graphify-out/

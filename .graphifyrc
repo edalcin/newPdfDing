@@ -1,0 +1,5 @@
+# Defaults do projeto para `graphify query` (opcoes explicitas sobrescrevem).
+# 2000 tokens truncava consultas tipicas (ex.: 62 de 336 nos); 3000 cobre o
+# nucleo sem inflar o contexto. Profundidade 2 mantida.
+query_budget=3000
+query_depth=2
