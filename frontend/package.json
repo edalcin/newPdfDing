@@ -27,7 +27,7 @@
 		"vite": "^8.4.2"
 	},
 	"dependencies": {
-		"@embedpdf/plugin-i18n": "^2.15.0",
+		"@embedpdf/plugin-i18n": "^3.8.0",
 		"@embedpdf/svelte-pdf-viewer": "^2.15.0",
 		"@tiptap/core": "^3.31.3",
 		"@tiptap/pm": "^3.31.3",
