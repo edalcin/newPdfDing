@@ -100,7 +100,10 @@ func (s *Server) handleSPA(w http.ResponseWriter, r *http.Request) {
 
 // handleHealthz reports "ok" once the database responds to a trivial query.
 func (s *Server) handleHealthz(w http.ResponseWriter, r *http.Request) {
-	if err := s.db.QueryRow("SELECT 1").Err(); err != nil {
+	// Scan is what returns the connection to the pool; Row.Err alone leaks it,
+	// and the pool has only one (see store.Open).
+	var one int
+	if err := s.db.QueryRowContext(r.Context(), "SELECT 1").Scan(&one); err != nil {
 		w.WriteHeader(http.StatusServiceUnavailable)
 		w.Write([]byte("error"))
 		return
