@@ -26,6 +26,10 @@ _Avoid_: anotação (é outra coisa: fica presa a uma página), comentário
 Perguntas e respostas sobre o conteúdo de um PDF, feitas ao modelo de texto escolhido em Configurações → IA. Fica no card entre Descrição/Tags e Notas da ficha do PDF. É efêmero: some ao recarregar ou sair da página. O único jeito de guardá-lo é copiá-lo inteiro para Notas, onde o usuário edita e decide quando salvar.
 _Avoid_: conversa, pergunte ao PDF
 
+**Citação**:
+A referência bibliográfica do próprio PDF, pronta para colar em um trabalho, em dois textos: APA e ABNT. A IA lê os dados no documento, o Crossref os corrige quando há DOI, e o usuário edita o resultado à mão. Uma de cada por documento; não aparece no link de compartilhamento.
+_Avoid_: referência (também designa as obras que o PDF cita), bibliografia
+
 ### Busca
 
 **Busca léxica**:

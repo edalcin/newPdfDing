@@ -133,13 +133,19 @@ Três rotas usadas pela área "Configurações → IA" e pelos botões "Descreve
 | `POST` | `/api/pdfs/{id}/suggest-tags` | — | `200` `{"tags":["..."]}` — sempre um array, nunca `null`; contém **apenas** nomes de tags já existentes no acervo (filtro determinístico no servidor, não confiança no prompt) |
 | `POST` | `/api/pdfs/{id}/chat` | `{"question":"...","history":[{"question":"...","answer":"..."}]}` | `200` `{"answer":"<markdown>","answer_html":"<html sanitizado>","truncated":bool}` — Chat do documento; o servidor não guarda a conversa, o navegador reenvia o histórico a cada pergunta. O texto extraído inteiro vai ao modelo até 400 000 caracteres (`truncated` indica corte) |
 
+| `POST` | `/api/pdfs/{id}/citation` | — | `200` `{"citation_apa":"...","citation_abnt":"...","missing":["ano"],"source":"crossref"\|"document","notice":"..."}` — não persiste; o frontend salva pelo `PATCH /api/pdfs/{id}` |
+
 Todas exigem **Sessão**.
 
 Erros por rota:
 - `GET /api/ai/models` → `401`; `412` `GEMINI_API_KEY` ausente; `502` a listagem falhou na API Gemini (mensagem sanitizada, nunca o corpo bruto do upstream).
-- `POST /api/pdfs/{id}/describe` e `POST /api/pdfs/{id}/suggest-tags` → `401`; `404` PDF inexistente; `412` `GEMINI_API_KEY` ausente, ou nenhum modelo de texto escolhido em Configurações → IA (`settings['ai.text_model']` vazio); `422` documento sem texto extraído (mesma extração sob demanda do backfill do viewer — ver [Busca Híbrida](04-busca-hibrida.md#backfill-de-texto-pdf_text-ausente)); `502` a chamada generativa falhou na API Gemini; `500` erro interno.
+- `POST /api/pdfs/{id}/describe`, `POST /api/pdfs/{id}/suggest-tags` e `POST /api/pdfs/{id}/citation` → `401`; `404` PDF inexistente; `412` `GEMINI_API_KEY` ausente, ou nenhum modelo de texto escolhido em Configurações → IA (`settings['ai.text_model']` vazio); `422` documento sem texto extraído (mesma extração sob demanda do backfill do viewer — ver [Busca Híbrida](04-busca-hibrida.md#backfill-de-texto-pdf_text-ausente)); `502` a chamada generativa falhou na API Gemini; `500` erro interno.
 
 `suggest-tags` nunca inventa uma tag: a resposta do modelo é normalizada (minúsculas, sem espaços nas bordas) e cruzada contra `GET /api/tags`, descartando qualquer linha que não bata com uma tag existente, cortada em 5 sugestões.
+
+`citation` divide o trabalho em três: o modelo só extrai campos bibliográficos em JSON, o servidor consulta o Crossref (`https://api.crossref.org/works/{doi}`) quando há DOI, e o pacote `internal/citation` monta os textos em APA 7 e ABNT NBR 6023:2018. Um DOI ou link que não aparece no texto do documento é descartado antes da consulta; um DOI registrado com outro título é ignorado, porque costuma ser de uma obra citada. Os dados do Crossref prevalecem e as lacunas ficam com o que a IA leu. Falha do Crossref não falha a rota: `source` volta `document` e `notice` explica. Dado ausente sai com a convenção da norma e o nome do campo entra em `missing`.
+
+Os campos `citation_apa` e `citation_abnt` da representação de PDF são texto com `*itálico*` e `**negrito**`, editáveis por `PATCH /api/pdfs/{id}`; `citation_apa_html` e `citation_abnt_html` são a versão renderizada e sanitizada. `GET /api/shared/{id}` devolve os quatro vazios.
 
 `chat` valida a entrada antes de chamar o modelo: pergunta com 1–2000 caracteres, no máximo 20 trocas no histórico, corpo até 200 KB → `400` (ou `413` para o corpo) com mensagem legível; demais códigos iguais aos de `describe`. O prompt restringe a resposta ao conteúdo do documento, em português do Brasil.
 

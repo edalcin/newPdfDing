@@ -61,6 +61,13 @@ func Open(dbPath string) (*sql.DB, error) {
 		db.Close()
 		return nil, fmt.Errorf("store.Open add column: %w", err)
 	}
+	for _, column := range []string{"citation_apa", "citation_abnt"} {
+		if err := addColumnIfMissing(tx, "pdfs", column, "TEXT NOT NULL DEFAULT ''"); err != nil {
+			tx.Rollback()
+			db.Close()
+			return nil, fmt.Errorf("store.Open add column: %w", err)
+		}
+	}
 	if err := dropColumnIfExists(tx, "pdfs", "file_directory"); err != nil {
 		tx.Rollback()
 		db.Close()

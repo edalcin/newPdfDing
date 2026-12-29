@@ -26,7 +26,9 @@ CREATE TABLE IF NOT EXISTS pdfs (
   starred          INTEGER NOT NULL DEFAULT 0,
   archived         INTEGER NOT NULL DEFAULT 0,
   created_at       TEXT NOT NULL,
-  last_viewed_at   TEXT
+  last_viewed_at   TEXT,
+  citation_apa     TEXT NOT NULL DEFAULT '',   -- marcas *itálico* e **negrito**
+  citation_abnt    TEXT NOT NULL DEFAULT ''
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_pdfs_sha256 ON pdfs(sha256);
 CREATE INDEX IF NOT EXISTS idx_pdfs_archived ON pdfs(archived);

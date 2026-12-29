@@ -135,6 +135,8 @@ func (s *Server) handleGetSharedPDF(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	_ = s.shares.RecordView(id)
+	// As citações são de uso do dono da biblioteca, não do link público.
+	pdf.CitationAPA, pdf.CitationABNT = "", ""
 	writePDF(w, http.StatusOK, pdf)
 }
 

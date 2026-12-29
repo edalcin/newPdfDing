@@ -31,6 +31,10 @@ export interface PDF {
 	tags: Tag[];
 	embedding_status: EmbeddingStatus;
 	has_text: boolean;
+	citation_apa: string;
+	citation_apa_html: string;
+	citation_abnt: string;
+	citation_abnt_html: string;
 }
 
 export type PDFSort =

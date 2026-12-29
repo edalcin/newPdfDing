@@ -62,7 +62,7 @@ Justificativa de cada relaxamento, nenhum é gratuito:
 - **`style-src 'self' 'unsafe-inline'`**: componentes shadcn-svelte e utilitários gerados pelo Tailwind aplicam estilos inline em alguns pontos de runtime; `'unsafe-inline'` fica restrito a `style-src`, onde o impacto de segurança é muito menor que em `script-src` (não permite execução de código).
 - **`object-src 'none'`** e **`base-uri 'none'`**: fecham os dois vetores clássicos de bypass de CSP (plugins embutidos e reescrita de `<base>`), sem custo funcional — o produto não usa nenhum dos dois.
 - **`frame-ancestors 'self'`**: reforça `X-Frame-Options`, impedindo que a aplicação seja embutida em iframe de outro domínio (clickjacking).
-- **`connect-src 'self'`**: todas as chamadas `fetch` do SvelteKit são para a própria API; nada de terceiros é contatado pelo browser (a chamada à API Gemini acontece no servidor, nunca no cliente).
+- **`connect-src 'self'`**: todas as chamadas `fetch` do SvelteKit são para a própria API; nada de terceiros é contatado pelo browser (as chamadas à API Gemini e ao Crossref acontecem no servidor, nunca no cliente).
 
 ## Validação de entrada
 

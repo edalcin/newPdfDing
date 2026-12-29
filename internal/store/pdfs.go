@@ -30,6 +30,8 @@ type PDF struct {
 	Archived      bool
 	CreatedAt     string
 	LastViewedAt  sql.NullString
+	CitationAPA   string
+	CitationABNT  string
 	Tags          []Tag
 	// EmbeddingStatus is derived on every read, never persisted (ver
 	// 04-busca-hibrida.md, "Estado de embedding"): "none"|"current"|"stale".
@@ -41,7 +43,7 @@ type PDF struct {
 	HasText bool
 }
 
-const pdfColumns = `id, name, description, notes, storage_key, preview_key, sha256, size_bytes, num_pages, current_page, views, revision, starred, archived, created_at, last_viewed_at`
+const pdfColumns = `id, name, description, notes, storage_key, preview_key, sha256, size_bytes, num_pages, current_page, views, revision, starred, archived, created_at, last_viewed_at, citation_apa, citation_abnt`
 
 func scanPDF(row interface{ Scan(...any) error }) (PDF, error) {
 	var p PDF
@@ -50,6 +52,7 @@ func scanPDF(row interface{ Scan(...any) error }) (PDF, error) {
 		&p.ID, &p.Name, &p.Description, &p.Notes,
 		&p.StorageKey, &p.PreviewKey, &p.SHA256, &p.SizeBytes, &p.NumPages,
 		&p.CurrentPage, &p.Views, &p.Revision, &starred, &archived, &p.CreatedAt, &p.LastViewedAt,
+		&p.CitationAPA, &p.CitationABNT,
 	)
 	if err != nil {
 		return PDF{}, err
@@ -574,6 +577,8 @@ type UpdateParams struct {
 	Starred       *bool
 	Archived      *bool
 	CurrentPage   *int
+	CitationAPA   *string
+	CitationABNT  *string
 }
 
 // Update applies a partial update to a PDF, replacing its full tag set when
@@ -606,6 +611,13 @@ func (s *PDFStore) Update(id string, p UpdateParams) (PDF, error) {
 	}
 	if p.CurrentPage != nil {
 		add("current_page", *p.CurrentPage)
+	}
+
+	if p.CitationAPA != nil {
+		add("citation_apa", *p.CitationAPA)
+	}
+	if p.CitationABNT != nil {
+		add("citation_abnt", *p.CitationABNT)
 	}
 
 	// Reindexing FTS5 needs the OLD indexed values (name/description/notes/

@@ -48,6 +48,11 @@ type pdfResponse struct {
 	Tags            []store.Tag `json:"tags"`
 	EmbeddingStatus string      `json:"embedding_status"`
 	HasText         bool        `json:"has_text"`
+
+	CitationAPA      string `json:"citation_apa"`
+	CitationAPAHTML  string `json:"citation_apa_html"`
+	CitationABNT     string `json:"citation_abnt"`
+	CitationABNTHTML string `json:"citation_abnt_html"`
 }
 
 // toPDFResponse builds the API representation of a PDF, rendering+sanitizing
@@ -69,6 +74,8 @@ func toPDFResponse(p store.PDF) (pdfResponse, error) {
 		CurrentPage: p.CurrentPage, Views: p.Views, Revision: p.Revision,
 		Starred: p.Starred, Archived: p.Archived, CreatedAt: p.CreatedAt,
 		Tags: tags, EmbeddingStatus: p.EmbeddingStatus, HasText: p.HasText,
+		CitationAPA: p.CitationAPA, CitationAPAHTML: security.RenderCitation(p.CitationAPA),
+		CitationABNT: p.CitationABNT, CitationABNTHTML: security.RenderCitation(p.CitationABNT),
 	}
 	if p.LastViewedAt.Valid {
 		resp.LastViewedAt = &p.LastViewedAt.String
@@ -488,6 +495,8 @@ func (s *Server) handlePatchPDF(w http.ResponseWriter, r *http.Request) {
 		Starred       *bool     `json:"starred"`
 		Archived      *bool     `json:"archived"`
 		CurrentPage   *int      `json:"current_page"`
+		CitationAPA   *string   `json:"citation_apa"`
+		CitationABNT  *string   `json:"citation_abnt"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeJSONError(w, http.StatusBadRequest, "malformed payload")
@@ -502,6 +511,7 @@ func (s *Server) handlePatchPDF(w http.ResponseWriter, r *http.Request) {
 	params := store.UpdateParams{
 		Name: req.Name, Description: req.Description, Notes: req.Notes,
 		Starred: req.Starred, Archived: req.Archived, CurrentPage: req.CurrentPage,
+		CitationAPA: req.CitationAPA, CitationABNT: req.CitationABNT,
 	}
 	if req.Tags != nil {
 		normalized := store.ParseTagString(strings.Join(*req.Tags, " "))

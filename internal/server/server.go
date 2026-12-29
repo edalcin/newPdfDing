@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/edalcin/newpdfding/internal/citation"
 	"github.com/edalcin/newpdfding/internal/config"
 	"github.com/edalcin/newpdfding/internal/security"
 	"github.com/edalcin/newpdfding/internal/storage"
@@ -29,6 +30,7 @@ type Server struct {
 	settings    *store.SettingsStore
 	throttle    *security.LoginThrottle
 	gemini      *store.GeminiClient // nil when GEMINI_API_KEY is unset — semantic search/embed disabled
+	crossref    *citation.Crossref  // metadados registrados por DOI, usados só pela citação
 	embeds      *embedQueue         // fila em memória do worker de embedding assíncrono (ver embedqueue.go)
 	restart     func()              // triggers a process restart after handleAdminRestore swaps the DB file; overridden in tests
 	router      http.Handler
@@ -46,6 +48,7 @@ func New(cfg *config.Config, db *sql.DB) *Server {
 		settings:    store.NewSettingsStore(db),
 		throttle:    security.NewLoginThrottle(cfg.TrustProxyHeaders),
 		gemini:      store.NewGeminiClient(cfg.GeminiAPIKey),
+		crossref:    citation.NewCrossref(),
 		embeds:      newEmbedQueue(),
 		restart:     defaultRestart,
 	}

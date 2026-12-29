@@ -5,6 +5,24 @@
 
 ---
 
+## 000. Citação APA e ABNT (2026-12-29)
+
+Card "Citação" na ficha do PDF. Termo **Citação** no [`CONTEXT.md`](../CONTEXT.md); contrato em `refatoracao/05-api.md` e `06-frontend.md`.
+
+Decisões (não relitigar sem motivo novo):
+
+- **A IA extrai campos; o Go escreve o texto** (`internal/citation`). As regras das normas são testáveis sem modelo, e um dado ausente nunca é preenchido por suposição.
+- **Crossref prevalece quando há DOI.** O DOI precisa estar no texto do documento e estar registrado com o mesmo título. Rejeitada a busca na web pela IA.
+- **Dois textos salvos e editáveis**, não campos bibliográficos. Rever só se o app virar gerenciador de referências (BibTeX, filtro por autor).
+- **Convenção da norma para dado ausente, mais aviso na tela.** O aviso não é salvo.
+- **Fora do link de compartilhamento.**
+
+Escolhas de formatação: ABNT usa *et al.* a partir de quatro autores (a norma também permite listar todos) e `[s. d.]` sem ano (a norma pede data provável, que o sistema não tem como estimar); "Acesso em" usa a data de entrada do PDF na biblioteca e só aparece quando há link e não há DOI.
+
+**Verificado:** testes Go; no navegador, contra instância local com Gemini falso e Crossref real: gerar, editar, copiar e salvar. **Não verificado com o Gemini real:** qualidade da extração, sobretudo em relatórios, teses e capítulos sem DOI.
+
+---
+
 ## 00. "Offline" ao usar a IA (2026-11-24)
 
 **Sintoma:** "Descrever com IA" mostrava `offline` com a rede boa. Atingia também Sugerir tags, Chat do documento, uploads e qualquer mutação acima de 8 s.

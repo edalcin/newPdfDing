@@ -58,6 +58,7 @@ func (s *Server) buildRouter() http.Handler {
 		protected.Post("/api/pdfs/{id}/describe", s.handleAIDescribe)
 		protected.Post("/api/pdfs/{id}/suggest-tags", s.handleAISuggestTags)
 		protected.Post("/api/pdfs/{id}/chat", s.handleAIChat)
+		protected.Post("/api/pdfs/{id}/citation", s.handleAICitation)
 
 		protected.Get("/api/annotations", s.handleListAnnotations)
 		protected.Get("/api/annotations/export", s.handleExportAnnotations)

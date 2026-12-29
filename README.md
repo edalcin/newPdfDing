@@ -65,6 +65,8 @@ O **Chat do documento** responde só com base no texto do PDF e avisa quando o a
 
 ### Descrição e tags em um clique
 
+**Citação** monta a referência do documento em APA e ABNT, pronta para colar no Word com itálico e negrito. A IA lê os dados no PDF e, quando há DOI, eles são conferidos no [Crossref](https://www.crossref.org). O que não for encontrado é avisado, e os dois textos podem ser corrigidos à mão.
+
 **Descrever com IA** escreve um parágrafo de até 60 palavras. **Sugerir tags** propõe apenas tags que já existem no seu acervo, e um clique aplica cada uma.
 
 <picture>
@@ -161,11 +163,11 @@ O backup em **Administração** contém o banco: metadados, tags, anotações e 
 
 1. Crie uma chave em [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 2. Defina `GEMINI_API_KEY` no container e reinicie-o.
-3. Em **Configurações → IA**, escolha o modelo de texto para descrição, tags e chat.
+3. Em **Configurações → IA**, escolha o modelo de texto para descrição, tags, citação e chat.
 4. Clique em **Embedar** nos PDFs que devem entrar na busca por significado.
 
 > [!NOTE]
-> Com a chave definida, o texto dos PDFs em que você usa esses recursos é enviado à API do Gemini, assim como o que você digita na busca. Nenhum PDF é processado sem um clique seu, e quem abre um link compartilhado não tem acesso à IA.
+> Com a chave definida, o texto dos PDFs em que você usa esses recursos é enviado à API do Gemini, assim como o que você digita na busca. Ao gerar uma citação, o DOI do documento é enviado ao Crossref. Nenhum PDF é processado sem um clique seu, e quem abre um link compartilhado não tem acesso à IA.
 
 O estado de cada PDF aparece no ícone de cérebro, e a biblioteca filtra por ele: **Sem embedding**, **Atualizado** ou **Desatualizado**, quando o nome, a descrição ou o texto mudou. PDFs escaneados sem texto extraível não têm chat.
 
@@ -200,6 +202,7 @@ flowchart LR
     S --> D[("SQLite<br/>metadados, FTS5 e vetores")]
     S --> F["Arquivos PDF"]
     S -.->|só com chave| G["API Gemini"]
+    S -.->|"DOI, ao gerar citação"| C["Crossref"]
 ```
 
 Cada busca gera duas listas: a das palavras (FTS5) e a do significado (similaridade de cosseno entre vetores). As duas são fundidas por *Reciprocal Rank Fusion*:

@@ -13,6 +13,7 @@
 	import EmbedButton from '#lib/components/embed-button.svelte';
 	import { embedJobs } from '#lib/embed-jobs.svelte.ts';
 	import TagPicker from '#lib/components/tag-picker.svelte';
+	import DocumentCitation from '#lib/components/document-citation.svelte';
 	import DocumentChat from '#lib/components/document-chat.svelte';
 	import ScrollSentinel from '#lib/components/scroll-sentinel.svelte';
 	import { Button, buttonVariants } from '#lib/components/ui/button/index.ts';
@@ -498,6 +499,12 @@
 		</div>
 
 		{#key pdf.id}
+			<DocumentCitation
+				{pdf}
+				onSaved={(updated) => {
+					if (pdf?.id === updated.id) pdf = updated;
+				}}
+			/>
 			<DocumentChat pdfId={pdf.id} onCopyToNotes={copyChatToNotes} />
 		{/key}
 
