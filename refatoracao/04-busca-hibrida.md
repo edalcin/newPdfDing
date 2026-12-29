@@ -169,12 +169,13 @@ Todas as chamadas ao Gemini (embed, listagem de modelos, geração de texto) env
 
 ## Modelos de IA — listagem e geração de texto
 
-Além de `Embed`, `GeminiClient` expõe dois métodos usados pela área "Configurações → IA" e pelos botões "Descrever com IA"/"Sugerir tags" na página do PDF (contrato HTTP completo em [API](05-api.md)):
+Além de `Embed`, `GeminiClient` expõe três métodos usados pela área "Configurações → IA" e pelos recursos de IA da página do PDF (descrição, tags, citação e chat) (contrato HTTP completo em [API](05-api.md)):
 
 - **`ListModels(ctx) (text []GeminiModel, err error)`** — `GET /v1beta/models?pageSize=1000`, paginado (máximo 5 páginas), devolvendo só os modelos de texto: os que têm `generateContent` em `supportedGenerationMethods`, exceto os que caem numa deny list de substrings do nome (`-tts`, `-image`, `imagen`, `veo`, `aqa`, `embedding`) — modelos que não devolvem prosa plana. O modelo de embedding não entra nessa listagem porque não é escolhível: é a constante `config.EmbedModel`.
 - **`GenerateText(ctx, model, system, prompt) (string, error)`** — `POST /v1beta/{model}:generateContent` com uma instrução de sistema e um prompt de usuário, `generationConfig: {maxOutputTokens: 8192}` (margem para modelos com "thinking" ligado por padrão, que consomem orçamento de saída antes de escrever). Sem `temperature`/`topP`/`topK`: o Gemini 3.6+ ignora esses campos e os modelos seguintes respondem 400. Devolve o texto concatenado do primeiro candidato; resposta vazia vira erro com o `finishReason` embutido.
+- **`GenerateChat(ctx, model, system, turns) (string, error)`** — a mesma chamada com vários turnos, usada pelo Chat do documento; `GenerateText` é um atalho para ela com um turno só.
 
-O modelo de embedding usado em cada chamada é sempre `config.EmbedModel`, sem resolução em runtime. O modelo de texto (`settings['ai.text_model']`) não tem default: os dois botões respondem `412` até o usuário escolher um em Configurações → IA.
+O modelo de embedding usado em cada chamada é sempre `config.EmbedModel`, sem resolução em runtime. O modelo de texto (`settings['ai.text_model']`) não tem default: os recursos de IA respondem `412` até o usuário escolher um em Configurações → IA.
 
 ## Armazenamento vetorial
 

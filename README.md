@@ -65,14 +65,26 @@ O **Chat do documento** responde só com base no texto do PDF e avisa quando o a
 
 ### Descrição e tags em um clique
 
-**Citação** monta a referência do documento em APA e ABNT, pronta para colar no Word com itálico e negrito. A IA lê os dados no PDF e, quando há DOI, eles são conferidos no [Crossref](https://www.crossref.org). O que não for encontrado é avisado, e os dois textos podem ser corrigidos à mão.
-
 **Descrever com IA** escreve um parágrafo de até 60 palavras. **Sugerir tags** propõe apenas tags que já existem no seu acervo, e um clique aplica cada uma.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/ia-escuro.png">
   <img src="docs/imagens/ia-claro.png" alt="Descrição gerada por IA para um contrato e a sugestão da tag jurídico">
 </picture>
+
+### Citação em APA e ABNT
+
+**Gerar com IA**, no card **Citação**, monta a referência do documento nos dois padrões:
+
+> **APA:** Zappi, D. C., Filardi, F. L. R., Leitman, P., […] & Zickel, C. S. (2015). Growing knowledge: an overview of Seed Plant diversity in Brazil. *Rodriguésia*, *66*(4), 1085–1113.
+>
+> **ABNT:** ZAPPI, Daniela C. *et al.* Growing knowledge: an overview of Seed Plant diversity in Brazil. **Rodriguésia**, Rio de Janeiro, v. 66, n. 4, p. 1085-1113, 2015.
+
+- A IA lê os dados no PDF. Quando há DOI, eles são conferidos no [Crossref](https://www.crossref.org), a base de registro das editoras.
+- O que não for encontrado é avisado na tela, em vez de inventado.
+- Os dois textos ficam salvos e podem ser corrigidos à mão. **Copiar** preserva itálico e negrito em editores como o Word.
+
+Sem DOI, os dados vêm só da leitura da IA: confira antes de usar.
 
 ### Leia e anote no navegador
 
@@ -169,7 +181,7 @@ O backup em **Administração** contém o banco: metadados, tags, anotações e 
 > [!NOTE]
 > Com a chave definida, o texto dos PDFs em que você usa esses recursos é enviado à API do Gemini, assim como o que você digita na busca. Ao gerar uma citação, o DOI do documento é enviado ao Crossref. Nenhum PDF é processado sem um clique seu, e quem abre um link compartilhado não tem acesso à IA.
 
-O estado de cada PDF aparece no ícone de cérebro, e a biblioteca filtra por ele: **Sem embedding**, **Atualizado** ou **Desatualizado**, quando o nome, a descrição ou o texto mudou. PDFs escaneados sem texto extraível não têm chat.
+O estado de cada PDF aparece no ícone de cérebro, e a biblioteca filtra por ele: **Sem embedding**, **Atualizado** ou **Desatualizado**, quando o nome, a descrição ou o texto mudou. PDFs escaneados sem texto extraível não têm descrição, tags sugeridas, citação nem chat.
 
 ### Variáveis de ambiente
 
@@ -184,7 +196,7 @@ O estado de cada PDF aparece no ícone de cérebro, e a biblioteca filtra por el
 | `MAX_UPLOAD_MB` | Não | `200` |
 | `TRUST_PROXY_HEADERS` | Não | `false` |
 | `LOG_LEVEL` | Não | `info` |
-| `GEMINI_API_KEY` | Não | *(vazio — desliga a busca semântica)* |
+| `GEMINI_API_KEY` | Não | *(vazio — desliga a busca semântica e os recursos de IA)* |
 | `CONSUME_ENABLE` | Não | `false` |
 | `CONSUME_DIR` | Não | `<FILES>/consume` |
 | `CONSUME_INTERVAL_MINUTES` | Não | `5` |

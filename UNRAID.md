@@ -22,13 +22,15 @@ Guia de instalação manual via **Docker → Add Container** no Unraid. Não há
 | `FILES` | `/files` |
 | `ADMIN_PASSWORD` | Senha escolhida pelo usuário — nunca deixar em branco. |
 
-## Bloco opcional — busca semântica (Gemini)
+## Bloco opcional — busca semântica e IA (Gemini)
 
 | Variável | Valor sugerido |
 |---|---|
-| `GEMINI_API_KEY` | Chave da API Gemini — sem ela, a busca semântica fica desligada e o botão de embedding aparece desabilitado. |
+| `GEMINI_API_KEY` | Chave da API Gemini — sem ela, a busca semântica, a descrição, as tags sugeridas, a citação e o chat ficam desligados. |
 
 O modelo de embedding usado pela busca semântica é fixo no binário (`models/gemini-embedding-2`, ver [`refatoracao/04-busca-hibrida.md`](refatoracao/04-busca-hibrida.md)) — não existe variável de ambiente para trocá-lo; mudar o modelo exige um novo build.
+
+O modelo de texto (descrição, tags, citação e chat) é escolhido na interface, em **Configurações → IA**. A citação também consulta `https://api.crossref.org` quando o documento tem DOI: não exige chave, mas o container precisa de saída HTTPS. Sem acesso, a citação usa só os dados do documento.
 
 Lista completa de variáveis (incluindo consumo automático via watch-dir): ver [`.env.example`](.env.example) e [`refatoracao/07-docker-ci-deploy.md`](refatoracao/07-docker-ci-deploy.md).
 

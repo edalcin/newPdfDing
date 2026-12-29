@@ -71,6 +71,8 @@ Justificativa de cada relaxamento, nenhum é gratuito:
 - **Nomes de arquivo nunca vindos do cliente**: a chave de armazenamento em disco é sempre derivada de `pdf_id` (UUIDv7 gerado no servidor), nunca do nome de arquivo enviado no `multipart/form-data`. Ver esquema de chaves em [03-storage.md](03-storage.md).
 - **SQL**: toda consulta usa parâmetros vinculados (`database/sql` com placeholders `?`), nunca concatenação de string. Nenhuma exceção em nenhum handler.
 - **Notas em Markdown**: o campo `notes` (Markdown bruto, ver [02-modelo-de-dados.md](02-modelo-de-dados.md)) é renderizado para HTML por `github.com/yuin/goldmark` e em seguida sanitizado por `bluemonday.UGCPolicy()` **antes** de sair em qualquer resposta JSON — o cliente nunca recebe HTML não sanitizado, independente de o navegador confiar ou não em CSP.
+- **Citações**: `citation_apa` e `citation_abnt` passam por `security.RenderCitation`, que escapa todo o HTML, aceita só `*itálico*` e `**negrito**` e aplica a mesma sanitização.
+- **Saída do modelo e do Crossref**: tratadas como entrada não confiável. A consulta ao Crossref tem host fixo; o DOI precisa casar com o formato `10.NNNN/…` e aparecer no texto do documento, e vai escapado no caminho da URL. A resposta é lida com limite de 8 MB e 10 s.
 
 ## Menor privilégio
 

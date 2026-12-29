@@ -1,7 +1,8 @@
 # Próximos passos
 
-> Handoff de 2026-09-26. Estado: `main` em `2b03937` (Chat do documento, seção 0), produção em operação no UNRAID.
-> Sessão de 2026-09-26: nova funcionalidade **Chat do documento**, desenhada em entrevista (decisões na seção 0). Seções 1–8 são o handoff de 2026-08-29, ainda válido.
+> Handoff de 2026-12-29. Estado: Citação APA e ABNT em `main` (`17cc274`), CI verde e imagem `latest` publicada.
+> **Pendente:** atualizar o container no UNRAID (leva também a correção do `/healthz`, `5ceba84`), testar a citação com o Gemini real em PDFs sem DOI e corrigir os destaques duplicados ao abrir o leitor.
+> A seção 000 é a desta sessão; as seções 1–8 são o handoff de 2026-08-29, ainda válido.
 
 ---
 

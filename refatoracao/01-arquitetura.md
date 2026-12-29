@@ -15,10 +15,12 @@ internal/store/            migrate.go schema.sql pdfs.go tags.go
                            annotations.go shares.go search.go semantic.go
                            settings.go sessions.go
 internal/storage/          storage.go local.go
+internal/citation/         citation.go crossref.go
 internal/server/           server.go router.go middleware.go
                            handlers_pdfs.go handlers_tags.go
                            handlers_annotations.go handlers_search.go handlers_share.go
                            handlers_settings.go handlers_admin.go handlers_auth.go
+                           handlers_ai.go handlers_ai_citation.go
                            consumer.go
                            web/dist/           (saída do build do frontend, go:embed)
 internal/security/         tokens.go headers.go ratelimit.go sanitize.go
@@ -31,9 +33,10 @@ README.md UNRAID.md CHANGELOG.md LICENSE SECURITY.md
 
 ## Camadas e regra de dependência
 
-- `server` → depende de `store` e `storage`.
+- `server` → depende de `store`, `storage` e `citation`.
 - `store` nunca importa `server`.
 - `storage` não conhece o domínio: opera exclusivamente em `key string`, sem saber o que é um PDF, uma coleção ou uma tag.
+- `citation` não importa nenhum pacote do projeto: recebe dados bibliográficos, consulta o Crossref e devolve os textos em APA e ABNT. Não conhece PDF, banco nem modelo de IA.
 
 Justificativa: manter `store` e `storage` livres de qualquer referência a `server` (e `storage` livre de qualquer referência de domínio) garante que a camada HTTP seja a única que conhece rotas, sessões e serialização JSON — o resto do sistema permanece testável isoladamente e substituível sem tocar no protocolo HTTP.
 

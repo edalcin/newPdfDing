@@ -153,7 +153,7 @@ Lista fechada — nenhuma outra chave é válida; `PATCH /api/settings` (ver [AP
 | `annotation.sorting` | `newest` | — | — |
 | `viewer.inverted` | `0` | `0\|1` (booleano) | — |
 | `viewer.keep_awake` | `0` | `0\|1` (booleano) | — |
-| `ai.text_model` | `""` (vazio) | livre — nome de modelo Gemini, ou vazio | Modelo usado por "Descrever com IA" e "Sugerir tags". Vazio = os dois recursos ficam desabilitados (`412`) até o usuário escolher um em Configurações → IA — sem default embutido, porque o catálogo de modelos depende da chave do usuário. |
+| `ai.text_model` | `""` (vazio) | livre — nome de modelo Gemini, ou vazio | Modelo usado por "Descrever com IA", "Sugerir tags", Citação e Chat do documento. Vazio = esses recursos ficam desabilitados (`412`) até o usuário escolher um em Configurações → IA — sem default embutido, porque o catálogo de modelos depende da chave do usuário. |
 
 Duas chaves do plano original nunca chegaram a ser implementadas e **não fazem parte** desta lista fechada: `current.collection_id` (dependia de Coleções, nunca implementadas) e `ui.tag_tree_mode` (modo árvore de tags, nunca implementado). `PATCH /api/settings` rejeita as duas com `400`, como rejeitaria qualquer chave desconhecida.
 

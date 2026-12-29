@@ -231,7 +231,7 @@ Lista final e fechada — nenhuma variável fora desta tabela é lida pelo biná
 | `MAX_UPLOAD_MB` | Não | `200` | Tamanho máximo de upload, em MB, aplicado via `http.MaxBytesReader`. |
 | `TRUST_PROXY_HEADERS` | Não | `false` | Se `true`, confia nos cabeçalhos `X-Forwarded-*` (IP/proto) recebidos de um proxy reverso. |
 | `LOG_LEVEL` | Não | `info` | Nível de log do servidor. |
-| `GEMINI_API_KEY` | Não | *(vazio)* | Chave da API Gemini. Sem ela, a busca semântica fica desligada e o botão de embedding aparece desabilitado ([Busca Híbrida](04-busca-hibrida.md)). |
+| `GEMINI_API_KEY` | Não | *(vazio)* | Chave da API Gemini. Sem ela, a busca semântica fica desligada, o botão de embedding aparece desabilitado ([Busca Híbrida](04-busca-hibrida.md)) e descrição, tags sugeridas, citação e chat respondem `412` ([API](05-api.md#modelos-de-ia)). |
 | `CONSUME_ENABLE` | Não | `false` | Habilita a watch-dir de consumo automático. |
 | `CONSUME_DIR` | Não | `<FILES>/consume` | Diretório observado para importação automática de PDFs. |
 | `CONSUME_INTERVAL_MINUTES` | Não | `5` | Intervalo, em minutos, do ticker que varre `CONSUME_DIR`. |
@@ -286,11 +286,12 @@ MAX_UPLOAD_MB=200
 TRUST_PROXY_HEADERS=false
 LOG_LEVEL=info
 
-# ─── Busca semântica (opcional — vazio desliga a busca semântica) ────────────
+# ─── Busca semântica e IA (opcional — vazio desliga as duas) ─────────────────
 GEMINI_API_KEY=
 # O modelo de embedding é fixo no binário (models/gemini-embedding-2); trocá-lo exige
 # recompilar, porque muda o content_hash e invalidaria todo vetor já gravado. O modelo
-# de descrição/sugestão de tags é escolhido pela interface (Configurações → IA).
+# de texto (descrição, tags, citação e chat) é escolhido pela interface
+# (Configurações → IA).
 
 # ─── Consumo automático via watch-dir (opcional) ──────────────────────────────
 CONSUME_ENABLE=false
@@ -355,13 +356,15 @@ volumes:
 | `FILES` | `/files` |
 | `ADMIN_PASSWORD` | Senha escolhida pelo usuário — nunca deixar em branco. |
 
-### Bloco opcional — busca semântica (Gemini)
+### Bloco opcional — busca semântica e IA (Gemini)
 
 | Variável | Valor sugerido |
 |---|---|
-| `GEMINI_API_KEY` | Chave da API Gemini — sem ela, a busca semântica fica desligada e o botão de embedding aparece desabilitado. |
+| `GEMINI_API_KEY` | Chave da API Gemini — sem ela, a busca semântica, a descrição, as tags sugeridas, a citação e o chat ficam desligados. |
 
 O modelo de embedding usado pela busca semântica é fixo no binário (`models/gemini-embedding-2`) — não existe variável de ambiente para trocá-lo; mudar o modelo exige um novo build.
+
+O modelo de texto (descrição, tags, citação e chat) é escolhido na interface, em **Configurações → IA**. A citação também consulta `https://api.crossref.org` quando o documento tem DOI: não exige chave, mas o container precisa de saída HTTPS. Sem acesso, a citação usa só os dados do documento.
 
 ### Troubleshooting
 

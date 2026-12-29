@@ -124,7 +124,7 @@ Erros de `GET /api/embed/jobs`: `401`, `500`.
 
 ## Modelos de IA
 
-Três rotas usadas pela área "Configurações → IA" e pelos botões "Descrever com IA"/"Sugerir tags" da página do PDF ([Frontend](06-frontend.md)); mecânica do `GeminiClient` (autenticação por header, `ListModels`, `GenerateText`) em [Busca Híbrida](04-busca-hibrida.md#autenticação-por-header).
+Rotas usadas pela área "Configurações → IA" e pelos recursos de IA da página do PDF: descrição, tags, citação e chat ([Frontend](06-frontend.md)); mecânica do `GeminiClient` (autenticação por header, `ListModels`, `GenerateText`) em [Busca Híbrida](04-busca-hibrida.md#autenticação-por-header).
 
 | Método | Caminho | Payload | Resposta |
 |---|---|---|---|
@@ -195,7 +195,7 @@ Notas: nomes de tag podem conter `/`; a normalização preserva esse separador p
 | `DELETE` | `/api/pdfs/{id}/share` | Sessão | — | `204` |
 | `GET` | `/api/shares` | Sessão | — | `200` `[{"id","pdf_id","pdf_name","views","created_at"}]` |
 | `GET` | `/s/{share_id}` | Público | — | `200` HTML da SPA em modo compartilhado |
-| `GET` | `/api/shared/{share_id}` | Público | — | `200` metadados do PDF; incrementa `views` |
+| `GET` | `/api/shared/{share_id}` | Público | — | `200` metadados do PDF, com os campos de citação vazios; incrementa `views` |
 | `GET` | `/api/shared/{share_id}/file` | Público | Header `Range` opcional | `200`/`206` stream do PDF |
 
 Erros por rota:

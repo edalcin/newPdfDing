@@ -32,6 +32,7 @@ A coluna "Etapa" nomeia a etapa do plano de execução em que o item foi entregu
 | Notas em Markdown sanitizado | `pdfding/pdf/models/pdf_models.py:Pdf.notes_html` | coluna `pdfs.notes` (Markdown bruto) — [Modelo de Dados](02-modelo-de-dados.md); editada via `PATCH /api/pdfs/{id}` — [API](05-api.md); renderizada com `goldmark` e sanitizada com `bluemonday.UGCPolicy()` — [Segurança](08-seguranca.md); editor rico TipTap na página de detalhes — [Frontend](06-frontend.md) | ETAPA-4-DOMINIO-PDF |
 | Descrição | `pdfding/pdf/views/pdf_views.py:Edit` (campo `description`) | coluna `pdfs.description` — [Modelo de Dados](02-modelo-de-dados.md); `PATCH /api/pdfs/{id}` — [API](05-api.md) | ETAPA-4-DOMINIO-PDF |
 | Renomear | `pdfding/pdf/views/pdf_views.py:Edit` (campo `name`) | coluna `pdfs.name` — [Modelo de Dados](02-modelo-de-dados.md); `PATCH /api/pdfs/{id}` — [API](05-api.md) | ETAPA-4-DOMINIO-PDF |
+| Citação APA e ABNT | não existia | colunas `pdfs.citation_apa` e `pdfs.citation_abnt` — [Modelo de Dados](02-modelo-de-dados.md); `POST /api/pdfs/{id}/citation` e `PATCH /api/pdfs/{id}` — [API](05-api.md); card "Citação" — [Frontend](06-frontend.md) | posterior à refatoração (2026-12-29) |
 | Mover de coleção | `pdfding/pdf/services/collection_services.py:change_collection_of_pdf` | **Nunca implementado** — dependia de Coleções, que nunca foram implementadas. Ver linha "Coleções CRUD" abaixo. | ETAPA-4-DOMINIO-PDF |
 
 ### Ações sobre o PDF
