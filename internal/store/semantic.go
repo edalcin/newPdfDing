@@ -473,10 +473,15 @@ type GeminiModel struct {
 	DisplayName string `json:"display_name"` // "Gemini 2.5 Flash"
 }
 
-// textModelDenySubstrings drops models that advertise generateContent but
-// cannot return the plain prose the description/tag features need (áudio,
-// imagem, vídeo, embeddings, answering-only).
-var textModelDenySubstrings = []string{"-tts", "-image", "imagen", "veo", "aqa", "embedding"}
+// textModelDenySubstrings drops Gemini 4 models that advertise
+// generateContent but cannot return the plain prose the description/tag
+// features need, and two IDs that should not be chosen: gemini-4-helium
+// (sem documentação; o oficial é gemini-helium) and gemini-4-argon
+// (redirecionado pelo Google para o Carbon desde 2026-12-15).
+var textModelDenySubstrings = []string{
+	"tts", "image", "audio", "live", "transcribe", "robotics", "computer-use",
+	"customtools", "embedding", "gemini-4-helium", "gemini-4-argon",
+}
 
 type geminiListModelsResponse struct {
 	Models []struct {
@@ -487,20 +492,25 @@ type geminiListModelsResponse struct {
 	NextPageToken string `json:"nextPageToken"`
 }
 
-// isDeniedTextModel reports whether name matches any entry in
-// textModelDenySubstrings.
-func isDeniedTextModel(name string) bool {
+// isOfferedTextModel reports whether name is a Gemini 4 text model. O Helium
+// é da família, mas o Google o nomeou sem o número da geração.
+func isOfferedTextModel(name string) bool {
+	if name == DefaultTextModel {
+		return true
+	}
+	if !strings.HasPrefix(name, "models/gemini-4-") && !strings.HasPrefix(name, "models/gemini-4.") {
+		return false
+	}
 	for _, sub := range textModelDenySubstrings {
 		if strings.Contains(name, sub) {
-			return true
+			return false
 		}
 	}
-	return false
+	return true
 }
 
-// ListModels returns every model the API key can see that supports
-// generateContent and isn't in the text deny list acima, ordenado por
-// Name. O modelo de embedding não é mais escolhido pelo usuário (ver
+// ListModels returns the Gemini 4 text models the API key can see (ver
+// isOfferedTextModel), o padrão primeiro e o resto por Name. O modelo de embedding não é mais escolhido pelo usuário (ver
 // config.EmbedModel).
 func (c *GeminiClient) ListModels(ctx context.Context) (text []GeminiModel, err error) {
 	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
@@ -526,7 +536,7 @@ func (c *GeminiClient) ListModels(ctx context.Context) (text []GeminiModel, err 
 					break
 				}
 			}
-			if !supportsText || isDeniedTextModel(m.Name) {
+			if !supportsText || !isOfferedTextModel(m.Name) {
 				continue
 			}
 			displayName := m.DisplayName
@@ -541,7 +551,12 @@ func (c *GeminiClient) ListModels(ctx context.Context) (text []GeminiModel, err 
 		path = "/v1beta/models?pageSize=1000&pageToken=" + url.QueryEscape(out.NextPageToken)
 	}
 
-	sort.Slice(text, func(i, j int) bool { return text[i].Name < text[j].Name })
+	sort.Slice(text, func(i, j int) bool {
+		if (text[i].Name == DefaultTextModel) != (text[j].Name == DefaultTextModel) {
+			return text[i].Name == DefaultTextModel
+		}
+		return text[i].Name < text[j].Name
+	})
 	return text, nil
 }
 

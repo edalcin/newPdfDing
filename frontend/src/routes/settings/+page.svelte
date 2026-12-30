@@ -106,10 +106,10 @@
 	}
 
 	// Garante que o valor salvo apareça mesmo que models.list não o devolva
-	// (chave trocada, modelo retirado do catálogo).
+	// (chave trocada, modelo retirado do catálogo ou de geração anterior).
 	function withCurrent(list: AIModel[], current: string): AIModel[] {
 		if (!current || list.some((m) => m.name === current)) return list;
-		return [{ name: current, display_name: `${current} (indisponível)` }, ...list];
+		return [{ name: current, display_name: `${current} (em uso, fora da lista)` }, ...list];
 	}
 	const textOptions = $derived(withCurrent(aiModels.text, textModel));
 
@@ -230,7 +230,6 @@
 						disabled={!!aiError}
 						onchange={(e) => setTextModel((e.target as HTMLSelectElement).value)}
 					>
-						<option value="">— não selecionado —</option>
 						{#each textOptions as m (m.name)}
 							<option value={m.name}>{m.display_name}</option>
 						{/each}

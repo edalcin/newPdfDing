@@ -139,7 +139,7 @@ Todas exigem **Sessão**.
 
 Erros por rota:
 - `GET /api/ai/models` → `401`; `412` `GEMINI_API_KEY` ausente; `502` a listagem falhou na API Gemini (mensagem sanitizada, nunca o corpo bruto do upstream).
-- `POST /api/pdfs/{id}/describe`, `POST /api/pdfs/{id}/suggest-tags` e `POST /api/pdfs/{id}/citation` → `401`; `404` PDF inexistente; `412` `GEMINI_API_KEY` ausente, ou nenhum modelo de texto escolhido em Configurações → IA (`settings['ai.text_model']` vazio); `422` documento sem texto extraído (mesma extração sob demanda do backfill do viewer — ver [Busca Híbrida](04-busca-hibrida.md#backfill-de-texto-pdf_text-ausente)); `502` a chamada generativa falhou na API Gemini; `500` erro interno.
+- `POST /api/pdfs/{id}/describe`, `POST /api/pdfs/{id}/suggest-tags` e `POST /api/pdfs/{id}/citation` → `401`; `404` PDF inexistente; `412` `GEMINI_API_KEY` ausente; `422` documento sem texto extraído (mesma extração sob demanda do backfill do viewer — ver [Busca Híbrida](04-busca-hibrida.md#backfill-de-texto-pdf_text-ausente)); `502` a chamada generativa falhou na API Gemini; `500` erro interno.
 
 `suggest-tags` nunca inventa uma tag: a resposta do modelo é normalizada (minúsculas, sem espaços nas bordas) e cruzada contra `GET /api/tags`, descartando qualquer linha que não bata com uma tag existente, cortada em 5 sugestões.
 

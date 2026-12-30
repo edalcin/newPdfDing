@@ -7,6 +7,9 @@ import (
 	"strconv"
 )
 
+// DefaultTextModel is the generative model used until the user picks another.
+const DefaultTextModel = "models/gemini-helium"
+
 // settingDefs is the closed list of valid settings keys, their defaults and
 // valid values (ver 02-modelo-de-dados.md, "Chaves de configuração
 // (settings)"). PATCH /api/settings rejects any key or value outside this
@@ -27,7 +30,7 @@ var settingDefs = map[string]settingDef{
 	"annotation.sorting":    {def: "newest"},
 	"viewer.inverted":       {def: "0", valid: map[string]bool{"0": true, "1": true}},
 	"viewer.keep_awake":     {def: "0", valid: map[string]bool{"0": true, "1": true}},
-	"ai.text_model":         {def: ""},
+	"ai.text_model":         {def: DefaultTextModel},
 }
 
 // SettingsStore provides validated key-value persistence over the settings

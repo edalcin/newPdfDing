@@ -27,10 +27,15 @@ const aiDescriptionChars = 1200
 // returns, mirroring the limit given to the model in the prompt.
 const aiMaxSuggestedTags = 5
 
-// aiTextModel is the generative model chosen in Configurações → IA, or ""
-// when the user has not chosen one — sem default embutido, porque nomes de
-// modelo dependem da chave de API do usuário.
-func (s *Server) aiTextModel() string { return s.settings.Get("ai.text_model") }
+// aiTextModel is the generative model chosen in Configurações → IA, or
+// store.DefaultTextModel when the user has not chosen one. Um valor vazio
+// gravado por versões anteriores ("não selecionado") também cai no padrão.
+func (s *Server) aiTextModel() string {
+	if model := s.settings.Get("ai.text_model"); model != "" {
+		return model
+	}
+	return store.DefaultTextModel
+}
 
 // requireTextModel writes the 412 envelope and returns "" when generative
 // features are not usable.
@@ -39,12 +44,7 @@ func (s *Server) requireTextModel(w http.ResponseWriter) string {
 		writeJSONError(w, http.StatusPreconditionFailed, "GEMINI_API_KEY não configurada")
 		return ""
 	}
-	model := s.aiTextModel()
-	if model == "" {
-		writeJSONError(w, http.StatusPreconditionFailed, "selecione o modelo de texto em Configurações → IA")
-		return ""
-	}
-	return model
+	return s.aiTextModel()
 }
 
 // truncateChars cuts s to at most n runes, leaving it unchanged if it
